@@ -1,0 +1,23 @@
+/**
+ * .sequelizerc
+ * -----------
+ * This file tells the Sequelize CLI where to find/put specific files.
+ * Without this, Sequelize CLI defaults to root-level folders.
+ * We override the paths to keep everything inside the `src/` directory.
+ */
+
+const path = require("path");
+
+module.exports = {
+    // Path to the database config file used by Sequelize CLI
+    config: path.resolve("src", "config", "database.js"),
+
+    // Path where Sequelize CLI will look for and create model files
+    "models-path": path.resolve("src", "models"),
+
+    // Path where Sequelize CLI will look for and create migration files
+    "migrations-path": path.resolve("src", "migrations"),
+
+    // Path where Sequelize CLI will look for and create seeder files (dummy data)
+    "seeders-path": path.resolve("src", "seeders"),
+};
